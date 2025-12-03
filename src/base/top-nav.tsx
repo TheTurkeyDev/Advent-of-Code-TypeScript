@@ -12,12 +12,11 @@ export const TopNav = () => {
         <NavBar>
             <SiteName to='/'>Advent of Code</SiteName>
             <CenterContent>
-                <NavLink link='/'>Home</NavLink>
                 <Dropdown>
-                    <NavText>2024</NavText>
+                    <NavText>2015</NavText>
                     <DropdownContent>
-                        <NavLink link='/2024/14'>Day 14</NavLink>
-                        <NavLink link='/2024/15'>Day 15</NavLink>
+                        <NavLink link='/2015/1'>Day 1</NavLink>
+                        <NavLink link='/2015/6'>Day 6</NavLink>
                     </DropdownContent>
                 </Dropdown>
                 <Dropdown>
@@ -30,10 +29,10 @@ export const TopNav = () => {
                     </DropdownContent>
                 </Dropdown>
                 <Dropdown>
-                    <NavText>2015</NavText>
+                    <NavText>2024</NavText>
                     <DropdownContent>
-                        <NavLink link='/2015/1'>Day 1</NavLink>
-                        <NavLink link='/2015/6'>Day 6</NavLink>
+                        <NavLink link='/2024/14'>Day 14</NavLink>
+                        <NavLink link='/2024/15'>Day 15</NavLink>
                     </DropdownContent>
                 </Dropdown>
             </CenterContent>
