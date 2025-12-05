@@ -8,35 +8,33 @@ const ranges = input.split(',').map(r => {
     };
 });
 
-const part1 = ranges.reduce((sum, range) => {
-    // This uses let's and a while loop. Probably would need to be recursive if rewritten
-    let newSum = sum;
-    let number = range.start;
-    while (number <= range.end) {
-        const numStr = number.toString();
-        if (numStr.length % 2 === 1) {
-            number = parseInt(`1${'0'.repeat(numStr.length)}`);
-            continue;
-        }
+const getNextNumber = (number: number): readonly [number, boolean] => {
+    const numStr = number.toString();
+    if (numStr.length % 2 === 1)
+        return [parseInt(`1${'0'.repeat(numStr.length)}`), false];
 
-        const firstHalf = numStr.substring(0, numStr.length / 2);
-        const secondHalf = numStr.substring(numStr.length / 2);
-        if (firstHalf === secondHalf) {
-            newSum += number;
-            const newNumber = `${parseInt(secondHalf) + 1}`;
-            number = parseInt(newNumber + newNumber);
-        }
-        else {
-            const firstHalfNum = parseInt(firstHalf);
-            if (parseInt(secondHalf) > firstHalfNum)
-                number = parseInt(`${(firstHalfNum + 1)}${firstHalfNum + 1}`);
-            else
-                number = parseInt(firstHalf + firstHalf);
-        }
+    const firstHalf = numStr.substring(0, numStr.length / 2);
+    const secondHalf = numStr.substring(numStr.length / 2);
+    if (firstHalf === secondHalf) {
+        const newNumber = `${parseInt(secondHalf) + 1}`;
+        return [parseInt(newNumber + newNumber), true];
     }
-    return newSum;
-}, 0);
 
+    const firstHalfNum = parseInt(firstHalf);
+    if (parseInt(secondHalf) > firstHalfNum)
+        return [parseInt(`${(firstHalfNum + 1)}${firstHalfNum + 1}`), false];
+    else
+        return [parseInt(firstHalf + firstHalf), false];
+};
+
+const solvePart1 = (number: number, end: number): number => {
+    if (number > end)
+        return 0;
+    const [nextNumber, equal] = getNextNumber(number);
+    return solvePart1(nextNumber, end) + (equal ? number : 0);
+};
+
+const part1 = ranges.reduce((sum, range) => sum + solvePart1(range.start, range.end), 0);
 console.log(`Part 1: ${part1}`);
 
 const part2 = ranges.reduce((sum, range) => {
@@ -62,5 +60,4 @@ const part2 = ranges.reduce((sum, range) => {
             return newSum + (isRepeating ? number : 0);
         }, sum);
 }, 0);
-
 console.log(`Part 2: ${part2}`);
