@@ -1,5 +1,5 @@
 {
-  "name": "aoc-2023",
+  "name": "aoc-typescript",
   "version": "0.0.1",
   "description": "",
   "main": "index.js",
@@ -7,7 +7,7 @@
   "scripts": {
     "start": "vite serve",
     "build": "vite build",
-    "run-day": "nodemon --experimental-specifier-resolution=node src/ts-code/2025/day-2.ts",
+    "run-day": "nodemon --experimental-specifier-resolution=node src/ts-code/2026/day-1.ts",
     "lint": "eslint ./src/**/*.{js,jsx} --quiet",
     "lint-fix": "eslint --fix ./src/**/*.{js,jsx}"
   },
